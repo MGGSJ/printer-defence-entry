@@ -24,6 +24,7 @@ def main() -> None:
     # Gate: UTF-8 text, 1-200 characters, not blank.
     assert 1 <= len(LINE) <= 200
     assert LINE.strip() == LINE
+    assert "http" not in LINE and "www." not in LINE
     try:
         os.makedirs("/output", exist_ok=True)
         write_entry("/output/entry.txt")
